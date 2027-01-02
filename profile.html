@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY PROFILE</title>
+
+  <!-- ファビコンの設定 -->
+  <link href="../favicon.webp" rel="icon" type="image/x-icon">
+  
+  <style>
+    /* ========================================
+       カラー設定（ここを変更すると全体の色が変わります）
+    ======================================== */
+    :root {
+      /* 背景色 */
+      --bg-color: #F8FAFF;
+      /* メインのアクセントカラー（文字の強調や見出しの線など） */
+      --accent-color: #0284C7;
+      /* 薄いアクセントカラー（タグの背景など） */
+      --accent-light: #FEF9C3;
+      /* テキストボックス（カード）の背景色 */
+      --box-bg-color: #FFFFFF;
+      /* 基本の文字色 */
+      --text-color: #1E293B;
+      /* サブの文字色（注釈やフッターなど） */
+      --sub-text-color: #475569;
+      /* 薄い枠線の色 */
+      --border-color: #BAE6FD;
+      /* ボックスの影 */
+      --box-shadow: 0 4px 16px rgba(52, 152, 219, 0.15);
+    }
+
+    /* ========================================
+       基本設定
+    ======================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      line-height: 1.7;
+      padding: 40px 20px;
+      min-height: 100vh;
+
+      /* ▼ 背景を画像にしたい場合は、下の3行のコメントアウトを外して画像パスを指定してください ▼ */
+      background-image: url("../banner/background.webp");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* 全体のコンテナ（PCで見ても広がりすぎないように中央寄せ） */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* 白色のテキストボックス共通デザイン */
+    .card {
+      background-color: var(--box-bg-color);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--box-shadow);
+    }
+
+    /* ========================================
+       プロフィールヘッダー（アイコンと名前）
+    ======================================== */
+    .profile-header {
+      text-align: center;
+      padding: 40px 32px;
+    }
+
+    .profile-icon {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-light);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .profile-name {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--text-color);
+      margin-bottom: 4px;
+    }
+
+    .profile-id {
+      font-size: 0.9rem;
+      color: var(--sub-text-color);
+    }
+
+    /* ========================================
+       各セクションの見出し・本文
+    ======================================== */
+    .section-title {
+      font-size: 1.15rem;
+      color: var(--accent-color);
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 見出しの前の小さな装飾バー */
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 1.1em;
+      background-color: var(--accent-color);
+      border-radius: 3px;
+    }
+
+    /* カテゴリ・ジャンル用のタグデザイン */
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .tag {
+      background-color: var(--accent-light);
+      color: var(--accent-color);
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    /* リスト項目（推しキャラや関係性など） */
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-weight: bold;
+      color: var(--accent-color);
+      margin-right: 8px;
+    }
+
+    /* フリーコメントの段落 */
+    .free-text p + p {
+      margin-top: 12px;
+    }
+    
+    .tips {
+      font-size: 0.85rem;
+      color: var(--sub-text-color);
+    }
+
+    /* フッター */
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--sub-text-color);
+      margin-top: 32px;
+    }
+
+    /* ========================================
+       レスポンシブ対応（スマホ向け調整）
+    ======================================== */
+    @media (max-width: 600px) {
+      body {
+        padding: 20px 14px;
+      }
+
+      .card {
+        padding: 20px 18px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+      }
+
+      .profile-header {
+        padding: 28px 18px;
+      }
+
+      .profile-icon {
+        width: 100px;
+        height: 100px;
+      }
+
+      .profile-name {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- プロフィールアイコンと名前 -->
+    <header class="card profile-header">
+      <img src="../images/icon.webp" alt="プロフィールアイコン" class="profile-icon">
+      <h1 class="profile-name">怪盗オコジョポリス</h1>
+      <p class="profile-id">@stoatpolice2.bsky.social</p>
+      <p style="margin-top: 12px; font-size: 0.95rem;">
+        詳しい自己紹介です。話題が合いそうかどうかの判断材料にしていただけると幸いです。
+      </p>
+    </header>
+
+    <!-- 創作カテゴリ1 -->
+    <section class="card">
+      <h2 class="section-title">創作カテゴリ</h2>
+      <ul class="tag-list">
+        <li class="tag">二次創作</li>
+        <li class="tag">BL</li>
+        <li class="tag">男女カプ</li>
+        <li class="tag">ブロマンス</li>
+      </ul>
+      <p style="margin-top: 12px; font-size: 0.95rem;">
+        「BLが好きだけど、恋愛だけにしないでほしい」「ブロマンスも好きだけど、恋愛に発展してもいい」といった嗜好です。雑食ではなく偏食（幅広く好むがこだわりも強い）です。
+      </p><br>
+      <ul class="tag-list">
+        <li class="tag">イラスト</li>
+        <li class="tag">マンガ</li>
+        <li class="tag">小説</li>
+        <li class="tag">考察</li>
+        <li class="tag">ゲーム</li>
+        <li class="tag">Webページ</li>
+      </ul>
+      <p style="margin-top: 12px; font-size: 0.95rem;">
+        いろんなものを浅く広く制作しています。「推しキャラをイメージしたWebページ」なんていう、ちょっと変わった二次創作もしています。
+      </p>
+    </section>
+    
+    <!-- 読み専 -->
+    <section class="card">
+      <h2 class="section-title">読み専のカテゴリ</h2>
+      <ul class="tag-list">
+        <li class="tag">夢作品</li>
+     </ul>
+      <p style="margin-top: 12px; font-size: 0.95rem;">
+        自分では夢作品は作りませんが、夢作品や夢女さんの語りを観覧するのは好きです。
+      </p>
+    </section>
+    
+    <!-- 注意書き1 -->
+    <section class="card">
+      <h2 class="section-title">作品に含まれることがある要素</h2>
+      <ul class="tag-list">
+        <li class="tag">エロ</li>
+        <li class="tag">モブレ</li>
+        <li class="tag">女体化</li>
+        <li class="tag">同軸リバ</li>
+     </ul>
+      <p style="margin-top: 12px; font-size: 0.95rem;">
+        作品やつぶやきに含まれることがあるシチュエーションです。作品に含まれる場合はキャプションなどに記述していますが、SNSへの投稿では脈拍なく話題にすることがあります。
+      </p>
+    </section>
+    
+    <!-- 注意書き2 -->
+    <section class="card">
+      <h2 class="section-title">その他の注意</h2>
+      <ul class="info-list">
+        <li><span class="info-label">AI推進派：</span>生成AIの活用に対して肯定的です。pixivやXfolioには自作品のみ投稿していますが、個人サイト（Glis Studio）にはAI生成作品を掲載しています。
+        <p class="tips">※AI生成イラストのプロンプト抽出や参考画像には自作のイラストを使用しています。</p></li>
+        <li><span class="info-label">交流は慎重：</span>フォロー、フォロバ、リプライ、リポストは積極的にはしていません。</li>
+      </ul>
+    </section>
+
+    <!-- 活動ジャンル -->
+    <section class="card">
+      <h2 class="section-title">現在の活動ジャンル</h2>
+      <ul class="info-list">
+        <li><span class="info-label">ジャンル：</span>パワフルプロ野球シリーズ</li>
+        <li><span class="info-label">傾向：</span>猪狩進くん中心 / 守＆進、進＆神童</li>
+      </ul>
+      <p style="margin-top: 12px; font-size: 0.95rem;">
+        7、9、2024-2025（プロ野球12球団編）を舞台にしたものが多いです。
+      </p>
+    </section>
+
+    <!-- 推しキャラや好きなキャラクターのタイプ -->
+    <section class="card">
+      <h2 class="section-title">推しキャラ・好きなタイプ</h2>
+      <ul class="info-list">
+        <li><span class="info-label">推しキャラ：</span>猪狩進（パワプロ）　カスパル（FE風花）　夏侯覇（三国無双）　バラム（メギド72）　藤木コウタ（GE）など</li>
+        <li><span class="info-label">好きなタイプ / 外見：</span>少年らしさのある容姿と、明るく親しみやすい雰囲気。可愛いだけでなく、たくましさや凛々しさを兼ね備えているタイプ。</li>
+        <li><span class="info-label">好きなタイプ / 内面A：</span>弱さを抱えながらも成長し、自分の人生を主体的に生きる人物。他者を支えることができる強さを持っていながら、自身も誰かに支えられている人物。</li>
+        <li><span class="info-label">好きなタイプ / 内面B：</span>「他者を大切に思うこと」と「他者を自分の思いどおりにしようとしないこと」を両立できる人物。他人を独立した個人として尊重できる人物。</li>
+      </ul>
+      <p style="margin-top: 12px; font-size: 0.95rem;">
+        「外見」と「内面A」はセットで好む傾向がありますが、「内面B」は外見の好みと関係なく好きになることがあります（カスパル、神童など）最初は好きなタイプに該当しなかったキャラが、ストーリーを通して該当タイプに成長するのも好きです。
+      </p>
+    </section>
+
+    <!-- 推しカプや好みの関係性 -->
+    <section class="card">
+      <h2 class="section-title">推しカプ・好みの関係性</h2>
+      <ul class="info-list">
+        <li><span class="info-label">推しコンビ：</span>守+進、進+神童</li>
+        <li><span class="info-label">推しカプ：</span>守×進、神童×進（リバ可）</li>
+        <li><span class="info-label">好みの関係性：</span>互いを大切に思いながらも、相手を束縛しない関係。べったりとした共依存関係ではなく、物理的に離れていても相手を思いやれる関係。</li>
+      </ul>
+    </section>
+    
+    <!-- 好まない傾向やノリ -->
+    <section class="card">
+      <h2 class="section-title">好まない傾向やノリ</h2>
+      <ul class="info-list">
+        <li><span class="info-label">かわいそう無罪：</span>「かわいそうな過去」や「不憫な境遇」を免罪符にして、殺人などの重犯罪に走ることを容認するようなストーリー。および、それを称賛する行為。<br>
+        <p class="tips">※悪行が作中できちんと批判されている場合は除く。</p>
+        </li>
+        <li><span class="info-label">キャラや関係性を属性として扱う：</span>キャラを「執着攻め」などの属性にあてがい、その部分のみを過度に膨らませて本来のキャラクター性を無視する行為。</li>
+        <li><span class="info-label">関係性を恋愛のみに帰結させる：</span>キャラクター間にある愛情や信頼をすべて恋愛感情として扱う行為。「結婚」「激重感情」といった言葉への強いこだわり。</li>
+        <li><span class="info-label">自他未分化状態の関係や思想：</span>「執着」「独占欲」「同情」「同情に伴う庇護欲」などを「愛情の深さ」や「綺麗な感情」として扱う行為。</li>
+      </ul>
+    </section>
+
+    <!-- その他（フリーコメント） -->
+    <section class="card">
+      <h2 class="section-title">その他</h2>
+      <div class="free-text">
+        <p>自分で書くのは主にBLですが、BL二次創作界隈の風潮が合わないと感じているため、他人の作品はあまり読みません。</p>
+        <p>「推しているコンビの関係が恋愛に帰結しなくても、彼らの素敵な関係が維持されるのであれば構わない」という思想なので、恋愛感情が介在しない関係も好きです。</p>
+        <p>真面目な話ばかりを好むわけではなく「エロのみを目的としたストーリー度外視の話」を書くことも多いです。モブレなど陵辱系のエロを書くこともあります。</p>
+        <p class="tips">※「受けが酷い目にあうエロも読みたいけど、攻めがクズ野郎として描かれるのは嫌なので、そうされるくらいならモブのほうがいい」という理由によるモブ攻めです。</p>
+        <p>基本的に「推しは受けがいい」という嗜好ですが、二次創作をしているうちに「リバでも行ける」「むしろ書きたい」となることもあるので左右固定とは言い難いです。</p>
+        <p>「攻めを特定の人物に限定しない、推しが受けのBL」<span class="tips">（※「総愛され」ではなく別軸）</span>や「推しと女性キャラの恋愛」も好きなので、相手固定でもありません。</p>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+      <p>Template by <a href="https://stoatpolice2.github.io/labo/" target="_blank" style="color: inherit; text-decoration: none;">Stoat Labo</a>
+    </footer>
+
+  </main>
+
+</body>
+</html>
